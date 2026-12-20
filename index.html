@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Really Interesting Group — Launching Spring 2027</title>
+<meta name="description" content="Really Interesting Group is an independent international ideas group. Launching Spring 2027.">
+<style>
+@font-face {
+  font-family: 'Union';
+  src: url('union-regular.woff2') format('woff2');
+  font-weight: 400;
+  font-display: swap;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #f2f0ec;
+  --fg: #0a0a0a;
+  --muted: rgba(10,10,10,0.38);
+  --f: 'Union', Arial, sans-serif;
+}
+html, body { height: 100%; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--f); font-size: 13px; line-height: 1.5;
+  display: flex; flex-direction: column; justify-content: space-between;
+  min-height: 100vh; min-height: 100dvh;
+}
+header {
+  height: 44px; padding: 0 1.5rem;
+  display: flex; align-items: center;
+  font-size: 11px; letter-spacing: 0.06em;
+  gap: 0.45em; white-space: nowrap; overflow: hidden;
+}
+.acr { color: var(--muted); }
+main { padding: 0 1.5rem; }
+h1 {
+  font-weight: 400;
+  font-size: clamp(44px, 12vw, 180px);
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+}
+h1 span { color: var(--muted); }
+.statement {
+  margin-top: 2rem;
+  font-size: clamp(16px, 2.2vw, 24px);
+  line-height: 1.25;
+  max-width: 24em;
+}
+footer {
+  padding: 1rem 1.5rem;
+  display: flex; justify-content: space-between; align-items: flex-end;
+  font-size: 10px; letter-spacing: 0.04em; color: var(--muted);
+}
+footer a { color: var(--fg); text-decoration: none; }
+footer a:hover { color: var(--muted); }
+</style>
+</head>
+<body>
+
+<header>
+  <span>RIG™</span><span class="acr" id="acr"></span>
+</header>
+
+<main>
+  <h1><span>Launching</span><br>Spring 2027</h1>
+  <p class="statement">Really Interesting Group™ is an independent international ideas group. Organised around the pursuit of interests rather than the provision of services.</p>
+</main>
+
+<footer>
+  <a href="mailto:hello@reallyinteresting.group">hello@reallyinteresting.group</a>
+  <span>Amsterdam · London · Los Angeles</span>
+</footer>
+
+<script>
+const ACRS = [
+  "Really Interesting Group","Radically Independent Guild","Recklessly Inventive Group",
+  "Rarely Institutional Gathering","Reluctantly Incorporated Group","Roughly In Gear",
+  "Rigorous Informal Gathering","Restless Inquiry Group","Rather Interesting Gesture",
+  "Rapidly Inflatable Geometries","Rest In Productivity","Reasonably Inexplicable Gesture",
+  "Ridiculously Itinerant Group","Rogue Instinct Group","Runs In Gangs",
+  "Rarely Invited Guests","Render It Gone","Rotating Irregular Geometry",
+  "Rejects Institutional Grammar","Resistance Is Generative","Running Into Glass",
+  "Really Into Ghosts","Resists Its Genre","Reclaims Idle Ground","Rather Into Gaps",
+  "Reverses Its Gravity","Rewrites Its Guidelines","Radiates Irregular Grace"
+];
+const el = document.getElementById('acr');
+let last = -1, t = null;
+function pick() { let i; do { i = Math.floor(Math.random()*ACRS.length); } while (i === last); last = i; return ACRS[i]; }
+function typeOut(text) {
+  clearTimeout(t); el.textContent = ''; let i = 0;
+  (function step() {
+    if (i > text.length) return;
+    el.textContent = text.slice(0, i++);
+    const e = 0.5 - 0.5*Math.cos(Math.PI*(i/text.length));
+    t = setTimeout(step, 20 + (1-e)*60);
+  })();
+}
+setTimeout(() => { typeOut(pick()); setInterval(() => typeOut(pick()), 5000); }, 600);
+</script>
+</body>
+</html>
