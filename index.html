@@ -48,7 +48,9 @@ h1 span { color: var(--muted); }
   max-width: 24em;
   text-wrap: balance;
 }
-.nb { white-space: nowrap;
+.nb { white-space: nowrap; }
+@media (min-width: 900px) {
+  .statement { max-width: 32em; }
 }
 footer {
   padding: 1rem 1.5rem;
